@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Metropolis Car</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sereno, premium, seguro; pocas palabras, mucho brillo.
+   IDEA: una vitrina de detailing nocturna: carrocería negra que refleja una franja de cromo, como el logo.
+   PICTURE: el video real de espuma activa enmarcado como un panel de auto, con el logo plateado encima.
+   COLOUR and TYPE: negro carrocería, cromo plateado degradado, acento azul hielo de la espuma; Montserrat (la letra del logo) + Inter.
+   LAYOUT: hero a sangre, bandas negras y grafito, columnas a 1240px, todo apila en una columna bajo 600px. */
+:root{color-scheme:dark;--bg:#07080a;--bg2:#101216;--line:#262a31;--ink:#eef1f4;--mute:#a3aab4;--ice:#8fd0ff;--chrome:linear-gradient(100deg,#8b9199 0%,#f4f6f8 38%,#b9bfc6 52%,#ffffff 64%,#868c94 100%)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.2vw,46px);font-weight:800}
+h3{font-size:20px;font-weight:700}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,8vw,112px) max(5vw,16px)}
+.alt{background:var(--bg2);border-block:1px solid var(--line)}
+.chrome{background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mute);font-size:17px;max-width:62ch;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:600 15px Inter,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.pri{background:var(--chrome);color:#0a0b0d;background-size:200% 100%}
+.btn.ghost{background:transparent;border-color:#4a505a;color:var(--ink)}
+.btn.ghost:hover{border-color:var(--ice)}
+:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(7,8,10,.78);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:none}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 16px Montserrat,sans-serif;letter-spacing:.02em}
+.brand img{width:64px;height:40px;object-fit:cover;mix-blend-mode:lighten}
+.links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.links a{padding:10px 14px;border-radius:999px;text-decoration:none;color:var(--mute);font-weight:500;font-size:15px}
+.links a:hover{color:var(--ink);background:#181b20}
+.menu{display:none;margin-left:auto;background:none;border:1px solid #3a3f47;color:var(--ink);border-radius:12px;width:46px;height:46px;font-size:20px;cursor:pointer}
+
+/* hero */
+.hero{position:relative;padding:clamp(36px,6vw,80px) max(5vw,16px) clamp(48px,7vw,96px);background:radial-gradient(1200px 500px at 70% 0%,#1b2430 0%,transparent 60%),var(--bg)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero-logo{width:min(440px,100%);mix-blend-mode:lighten;margin:-14px 0 6px -18px}
+.hero h1{font-size:clamp(36px,5.2vw,58px);font-weight:800}
+.sheen{position:relative;display:inline-block;background:var(--chrome);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 6s ease-in-out infinite}
+@keyframes sheen{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.pillars{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:30px;color:var(--mute);font-size:14px}
+.pillars span{display:flex;align-items:center;gap:8px}
+.pillars i{width:6px;height:6px;border-radius:50%;background:var(--ice);box-shadow:0 0 12px var(--ice)}
+.stage{position:relative;justify-self:center;width:min(380px,100%)}
+.stage .frame{position:relative;aspect-ratio:9/15;border-radius:28px;overflow:hidden;border:1px solid #3a3f47;box-shadow:0 40px 80px -30px #000,0 0 0 8px #0d0f12,0 0 0 9px #2a2e35}
+.stage video{width:100%;height:100%;object-fit:cover}
+.stage .frame::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.14) 50%,transparent 60%);pointer-events:none}
+.tag{position:absolute;left:-22px;bottom:34px;background:#0e1014;border:1px solid #333944;border-radius:16px;padding:12px 16px;box-shadow:0 20px 40px -20px #000;font-size:14px}
+.tag b{display:block;font:700 15px Montserrat,sans-serif}
+.tag small{color:var(--mute)}
+.tag2{left:auto;right:-18px;bottom:auto;top:30px}
+
+/* two businesses */
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:40px}
+.card{position:relative;border-radius:24px;overflow:hidden;min-height:380px;display:flex;align-items:flex-end;border:1px solid var(--line);text-decoration:none}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:hover img{transform:scale(1.04)}
+.card::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,8,10,.1) 20%,rgba(7,8,10,.93) 78%);z-index:1}
+.card .in{position:relative;z-index:2;padding:28px}
+.card h3{font-size:clamp(24px,2.6vw,32px)}
+.card p{color:#c9ced5;margin-top:8px;max-width:44ch}
+.card .go{margin-top:16px;color:var(--ice);font-weight:600}
+
+/* sales */
+.sales{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.promise{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:30px}
+.promise div{background:#0c0e11;border:1px solid var(--line);border-radius:18px;padding:20px}
+.promise b{display:block;font:700 16px Montserrat,sans-serif;margin-bottom:6px}
+.promise p{color:var(--mute);font-size:15px}
+.tabs{display:flex;gap:6px;background:#0c0e11;border:1px solid var(--line);border-radius:999px;padding:5px;width:max-content;max-width:100%;flex-wrap:wrap}
+.tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:none;color:var(--mute);font:600 15px Inter,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--chrome);color:#0a0b0d}
+.panel{margin-top:18px;background:#0c0e11;border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,32px)}
+.panel[hidden]{display:none}
+.steps{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:14px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:start}
+.steps li::before{counter-increment:s;content:counter(s);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid #3a3f47;font:700 15px Montserrat,sans-serif;color:var(--ice)}
+.steps b{display:block}
+.trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.trust div{border:1px solid #23435c;background:#0a1219;border-radius:16px;padding:14px}
+.trust b{display:block;font:700 15px Montserrat,sans-serif;color:var(--ice);margin-bottom:4px}
+.trust span{color:#c9d3dc;font-size:14px}
+@media(max-width:600px){.trust{grid-template-columns:minmax(0,1fr)}}
+.steps span{color:var(--mute);font-size:15px}
+
+/* forms */
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.form .full{grid-column:1/-1}
+label{display:grid;gap:6px;font-size:14px;color:var(--mute);font-weight:500}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:#15181d;border:1px solid #2f343c;border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
+textarea{min-height:90px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--ice);outline:none}
+.out{grid-column:1/-1;display:none;background:#0a1219;border:1px solid #23435c;border-radius:14px;padding:16px;white-space:pre-wrap;font-size:15px}
+.out.on{display:block}
+.row{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.note{color:var(--mute);font-size:13px}
+
+/* wash */
+.pkgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.pkg{position:relative;text-align:left;background:#0c0e11;border:1px solid var(--line);border-radius:24px;padding:26px;color:var(--ink);cursor:pointer;font:inherit;transition:border-color .25s,transform .25s;display:flex;flex-direction:column}
+.pkg:hover{transform:translateY(-4px)}
+.pkg[aria-pressed=true]{border-color:var(--ice);box-shadow:0 0 0 1px var(--ice),0 30px 60px -30px rgba(143,208,255,.35)}
+.pkg .lvl{display:flex;gap:5px;margin-bottom:18px}
+.pkg .lvl i{width:28px;height:6px;border-radius:3px;background:#2a2f37}
+.pkg .lvl i.on{background:var(--chrome)}
+.pkg h3{font-size:24px}
+.pkg .sub{color:var(--ice);font-size:14px;font-weight:600;margin-top:4px}
+.pkg ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:8px;color:#cfd4da;font-size:15px}
+.pkg li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px}
+.pkg li::before{content:"";width:10px;height:10px;margin-top:7px;border-radius:50%;border:2px solid var(--ice)}
+.pkg .pick{margin-top:auto;padding-top:20px;font-weight:600;color:var(--mute);font-size:14px}
+.pkg[aria-pressed=true] .pick{color:var(--ice)}
+.builder{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;background:#0c0e11;border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,32px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #343a43;background:#15181d;color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:#13283a;border-color:var(--ice);color:#fff}
+.group{margin-top:18px}.group:first-child{margin-top:0}
+.group>span{font-size:14px;color:var(--mute);font-weight:500}
+.summary{background:#0a1219;border:1px solid #23435c;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.summary h3{font-size:18px}
+.summary pre{margin:0;white-space:pre-wrap;font:15px/1.6 Inter,sans-serif;color:#d8e6f2;flex:1}
+
+/* gallery */
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:36px;padding-bottom:12px;scrollbar-width:thin}
+.gal figure{flex:0 0 min(78vw,420px);margin:0;scroll-snap-align:start;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#000;position:relative;aspect-ratio:4/5}
+.gal img,.gal video{width:100%;height:100%;object-fit:cover}
+.gal figcaption{position:absolute;left:12px;bottom:12px;background:rgba(7,8,10,.8);padding:6px 12px;border-radius:999px;font-size:13px}
+.galnav{display:flex;gap:8px;margin-left:auto}
+.galnav button{width:48px;height:48px;border-radius:50%;border:1px solid #3a3f47;background:#0c0e11;color:var(--ink);font-size:18px;cursor:pointer}
+.head{display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap}
+
+/* faq */
+.faq{margin-top:32px;display:grid;gap:10px;max-width:860px}
+details{background:#0c0e11;border:1px solid var(--line);border-radius:16px;padding:0 20px}
+summary{cursor:pointer;list-style:none;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;font:600 16px Montserrat,sans-serif}
+summary::after{content:"+";font-size:22px;color:var(--ice);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mute);padding-bottom:18px}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:48px max(5vw,16px) 28px;background:#050607}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:32px}
+footer img{width:220px;mix-blend-mode:lighten;margin:-10px 0 0 -10px}
+footer h4{font:700 15px Montserrat,sans-serif;margin:0 0 12px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;color:var(--mute)}
+footer a{text-decoration:none}footer a:hover{color:var(--ink)}
+.copy{max-width:1240px;margin:36px auto 0;padding-top:20px;border-top:1px solid var(--line);color:#6f7680;font-size:13px}
+.fab{position:fixed;right:18px;bottom:18px;z-index:30;box-shadow:0 14px 30px -10px #000}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.sheen{animation:none}.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.card img,.pkg,.btn{transition:none}}
+
+@media(max-width:960px){
+  .hero .wrap,.sales,.builder{grid-template-columns:minmax(0,1fr)}
+  .pkgs{grid-template-columns:minmax(0,1fr)}
+  footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  footer .wrap>div:first-child{grid-column:1/-1}
+}
+@media(max-width:760px){
+  .menu{display:block}
+  .links{display:none;position:absolute;top:100%;left:0;right:0;background:#0b0c0f;flex-direction:column;padding:10px max(5vw,16px) 18px;border-bottom:1px solid var(--line)}
+  .links.open{display:flex}
+  .links a{font-size:17px}
+}
+@media(max-width:600px){
+  .duo,.promise,.form{grid-template-columns:minmax(0,1fr)}
+  .card{min-height:320px}
+  .tag{left:-6px}.tag2{right:-6px}
+  .hero-logo{margin-left:-10px}
+  footer .wrap{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+
+<nav aria-label="Principal">
+  <div class="wrap" style="position:relative">
+    <a class="brand" href="#inicio"><img src="img/logo.jpg" alt=""><span>Metropolis Car</span></a>
+    <button class="menu" id="menu" aria-expanded="false" aria-controls="links" aria-label="Abrir menú">☰</button>
+    <div class="links" id="links">
+      <a href="#ventas">Compra y venta</a>
+      <a href="#lavado">Lavado y detailing</a>
+      <a href="#galeria">Galería</a>
+      <a href="#preguntas">Preguntas</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <img class="hero-logo" src="img/logo.jpg" alt="Metropolis Car — Detailing &amp; Ventas">
+      <h1>Pocos autos.<br><span class="sheen">Los correctos.</span></h1>
+      <p class="lead">Compramos y vendemos vehículos con un criterio simple: calidad antes que cantidad. Y cuidamos el tuyo con lavados que van desde un express hasta un detailing completo.</p>
+      <div class="cta">
+        <a class="btn pri" href="#ventas">Busco un vehículo</a>
+        <a class="btn ghost" href="#lavado">Reservar un lavado</a>
+      </div>
+      <div class="pillars">
+        <span><i></i>Atención personalizada</span>
+        <span><i></i>Vehículos seleccionados</span>
+        <span><i></i>Venta a comisión transparente</span>
+        <span><i></i>Autos y motos</span>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="frame">
+        <video src="img/foam.mp4" poster="img/foam.jpg" autoplay muted loop playsinline aria-label="Lavado con espuma activa en Metropolis Car"></video>
+      </div>
+      <div class="tag"><b>Espuma activa</b><small>en cada lavado</small></div>
+      <div class="tag tag2"><b>Lavado de chasis</b><small>en elevador</small></div>
+    </div>
+  </div>
+</header>
+
+<section class="band alt">
+  <div class="wrap">
+    <h2 class="reveal">Dos formas de cuidarte el auto</h2>
+    <p class="lead reveal">Un mismo estándar para el vehículo que compras con nosotros y para el que traes a lavar.</p>
+    <div class="duo">
+      <a class="card reveal" href="#ventas">
+        <img src="img/lift2.jpg" alt="Vehículo en elevador dentro del taller">
+        <div class="in"><h3>Compra y venta</h3><p>Una selección corta de vehículos revisados a fondo, y un trato directo de principio a fin.</p><div class="go">Ver cómo trabajamos →</div></div>
+      </a>
+      <a class="card reveal" href="#lavado">
+        <img src="img/foam.jpg" alt="Auto cubierto de espuma durante el lavado">
+        <div class="in"><h3>Lavado y detailing</h3><p>Express para el día a día, completo cuando hace falta y detailing cuando quieres que vuelva a brillar como nuevo.</p><div class="go">Elegir mi lavado →</div></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="ventas">
+  <div class="wrap sales">
+    <div>
+      <h2 class="reveal">No tenemos un patio lleno. <span class="chrome">Tenemos el auto indicado.</span></h2>
+      <p class="lead reveal">Preferimos vender menos y vender bien. Cada vehículo que ofrecemos lo elegimos, lo revisamos y lo entregamos como nos gustaría recibirlo.</p>
+      <div class="promise">
+        <div class="reveal"><b>Selección con criterio</b><p>Solo tomamos vehículos en los que confiamos.</p></div>
+        <div class="reveal"><b>Revisión antes de vender</b><p>Estado mecánico, estético y documentos al día.</p></div>
+        <div class="reveal"><b>Entrega con detailing</b><p>Sale de aquí limpio por dentro y por fuera.</p></div>
+        <div class="reveal"><b>Un solo asesor</b><p>Te acompaña desde la primera llamada hasta el traspaso.</p></div>
+      </div>
+    </div>
+    <div>
+      <div class="tabs" role="tablist" aria-label="Compra o venta">
+        <button role="tab" id="t-buy" aria-selected="true" aria-controls="p-buy">Quiero comprar</button>
+        <button role="tab" id="t-sell" aria-selected="false" aria-controls="p-sell">Quiero vender</button>
+        <button role="tab" id="t-com" aria-selected="false" aria-controls="p-com">Vender a comisión</button>
+      </div>
+
+      <div class="panel" id="p-buy" role="tabpanel" aria-labelledby="t-buy">
+        <h3>Cuéntanos qué buscas y lo encontramos</h3>
+        <form class="form" id="f-buy">
+          <label>Tipo de vehículo<select name="tipo"><option>Sedán</option><option>Hatchback</option><option>SUV</option><option>Camioneta</option><option>Moto</option></select></label>
+          <label>Presupuesto aproximado<input name="presupuesto" inputmode="numeric" placeholder="Ej. 18.000 USD"></label>
+          <label>Marca o modelo preferido<input name="modelo" placeholder="Ej. Chevrolet Onix, Mazda 2"></label>
+          <label>Año desde<input name="anio" inputmode="numeric" placeholder="Ej. 2019"></label>
+          <label class="full">Tu nombre<input name="nombre" autocomplete="name" placeholder="Nombre y apellido"></label>
+          <label class="full">Algo más que debamos saber<textarea name="extra" placeholder="Transmisión, color, uso, forma de pago…"></textarea></label>
+          <div class="row"><button class="btn pri" type="submit">Preparar mensaje</button><span class="note">Se arma un mensaje para enviarnos por WhatsApp.</span></div>
+          <div class="out" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <div class="panel" id="p-sell" role="tabpanel" aria-labelledby="t-sell" hidden>
+        <h3>Te compramos tu vehículo</h3>
+        <ol class="steps">
+          <li><div><b>Envíanos los datos</b><span>Marca, modelo, año, kilometraje y fotos.</span></div></li>
+          <li><div><b>Lo revisamos contigo</b><span>Una inspección presencial, sin compromiso.</span></div></li>
+          <li><div><b>Recibes una oferta clara</b><span>Y si aceptas, nos encargamos del trámite.</span></div></li>
+        </ol>
+        <form class="form" id="f-sell">
+          <label>Marca y modelo<input name="modelo" placeholder="Ej. Kia Rio"></label>
+          <label>Año<input name="anio" inputmode="numeric" placeholder="Ej. 2020"></label>
+          <label>Kilometraje<input name="km" inputmode="numeric" placeholder="Ej. 45.000 km"></label>
+          <label>Tu nombre<input name="nombre" autocomplete="name" placeholder="Nombre y apellido"></label>
+          <div class="row"><button class="btn pri" type="submit">Preparar mensaje</button><span class="note">Adjunta las fotos en el chat.</span></div>
+          <div class="out" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <div class="panel" id="p-com" role="tabpanel" aria-labelledby="t-com" hidden>
+        <h3>Vendemos tu auto por ti, a comisión</h3>
+        <p class="lead" style="font-size:15px;margin-top:8px">Tú sigues siendo el dueño hasta el final. Nosotros nos encargamos de mostrarlo, atender a los interesados y acompañar la negociación.</p>
+        <div class="trust">
+          <div><b>Documento legal</b><span>Recibimos tu vehículo con un documento firmado por ambas partes.</span></div>
+          <div><b>Comisión solo si se vende</b><span>Cobramos únicamente cuando cierras el acuerdo con el comprador.</span></div>
+          <div><b>Todo a la vista</b><span>Precio, condiciones y comisión claros desde el primer día.</span></div>
+        </div>
+        <ol class="steps">
+          <li><div><b>Acordamos condiciones</b><span>Precio de venta y comisión, por escrito.</span></div></li>
+          <li><div><b>Recibimos tu auto con documento legal</b><span>Queda registrado su estado y quién lo entrega.</span></div></li>
+          <li><div><b>Lo preparamos y lo mostramos</b><span>Detailing de presentación y atención a cada interesado.</span></div></li>
+          <li><div><b>Tú y el comprador cierran el acuerdo</b><span>Recién ahí cobramos nuestra comisión.</span></div></li>
+        </ol>
+        <form class="form" id="f-com">
+          <label>Marca y modelo<input name="modelo" placeholder="Ej. Toyota Fortuner"></label>
+          <label>Año<input name="anio" inputmode="numeric" placeholder="Ej. 2018"></label>
+          <label>Kilometraje<input name="km" inputmode="numeric" placeholder="Ej. 80.000 km"></label>
+          <label>Precio que esperas<input name="precio" inputmode="numeric" placeholder="Ej. 25.000 USD"></label>
+          <label class="full">Tu nombre<input name="nombre" autocomplete="name" placeholder="Nombre y apellido"></label>
+          <div class="row"><button class="btn pri" type="submit">Preparar mensaje</button><span class="note">Te explicamos la comisión antes de firmar nada.</span></div>
+          <div class="out" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="lavado">
+  <div class="wrap">
+    <h2 class="reveal">Del express al <span class="chrome">detailing completo</span></h2>
+    <p class="lead reveal">Elige el nivel, súmale extras y arma tu reserva en segundos. También lavamos motos.</p>
+
+    <div class="pkgs" id="pkgs"></div>
+
+    <div class="builder reveal">
+      <div>
+        <div class="group"><span>Vehículo</span><div class="chips" id="veh"></div></div>
+        <div class="group"><span>Extras</span><div class="chips" id="ext"></div></div>
+        <div class="group form" style="margin-top:18px">
+          <label>Día preferido<input type="date" id="dia"></label>
+          <label>Horario<select id="hora"><option>Mañana</option><option>Mediodía</option><option>Tarde</option></select></label>
+          <label class="full">Tu nombre<input id="wname" autocomplete="name" placeholder="Nombre y apellido"></label>
+        </div>
+      </div>
+      <div class="summary">
+        <h3>Tu reserva</h3>
+        <pre id="sum"></pre>
+        <div class="row"><button class="btn pri" id="wsend" type="button">Enviar por WhatsApp</button><button class="btn ghost" id="wcopy" type="button">Copiar</button></div>
+        <span class="note" id="wnote">Te confirmamos precio y horario por mensaje.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="galeria">
+  <div class="wrap">
+    <div class="head">
+      <div><h2 class="reveal">Así se ve un día en el taller</h2><p class="lead reveal">Fotos y video reales de nuestro espacio.</p></div>
+      <div class="galnav"><button id="prev" aria-label="Anterior">←</button><button id="next" aria-label="Siguiente">→</button></div>
+    </div>
+    <div class="gal" id="gal" tabindex="0" aria-label="Galería">
+      <figure><video src="img/foam.mp4" poster="img/foam.jpg" muted loop playsinline autoplay></video><figcaption>Espuma activa</figcaption></figure>
+      <figure><img src="img/suv.jpg" alt="Técnico limpiando los aros de un SUV cubierto de espuma" loading="lazy"><figcaption>Aros y llantas a mano</figcaption></figure>
+      <figure><img src="img/moto.jpg" alt="Motocicleta cubierta de espuma" loading="lazy"><figcaption>También motos</figcaption></figure>
+      <figure><img src="img/foam.jpg" alt="Auto oscuro cubierto de espuma" loading="lazy"><figcaption>Prelavado con espuma</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="preguntas">
+  <div class="wrap">
+    <h2 class="reveal">Preguntas frecuentes</h2>
+    <div class="faq">
+      <details><summary>¿Por qué tienen pocos vehículos a la venta?</summary><p>Porque preferimos ofrecer solo autos que conocemos bien y que nosotros mismos compraríamos. Si no tenemos lo que buscas, cuéntanos y lo buscamos por ti.</p></details>
+      <details><summary>¿Compran mi auto aunque no compre otro?</summary><p>Sí. Puedes vendernos tu vehículo directamente; lo revisamos contigo y te damos una oferta clara.</p></details>
+      <details><summary>¿Cómo funciona la venta a comisión?</summary><p>Recibimos tu vehículo con un documento legal firmado por ambas partes, lo preparamos y lo mostramos a los interesados. Solo cobramos nuestra comisión cuando tú y el comprador cierran el acuerdo. Si no se vende, no pagas comisión. Precio y condiciones quedan claros por escrito desde el inicio.</p></details>
+      <details><summary>¿Qué diferencia hay entre el lavado completo y el detailing?</summary><p>El completo deja el auto limpio por dentro, por fuera y por debajo. El detailing va más allá: descontamina, corrige y protege la pintura y limpia a fondo los interiores.</p></details>
+      <details><summary>¿Necesito reservar?</summary><p>Para el express puedes venir directamente. Para el completo y el detailing te recomendamos reservar para tener tu espacio listo.</p></details>
+      <details><summary>¿Lavan motos?</summary><p>Sí, con el mismo cuidado y los mismos productos que usamos en los autos.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer id="contacto">
+  <div class="wrap">
+    <div>
+      <img src="img/logo.jpg" alt="Metropolis Car">
+      <p class="note" style="max-width:40ch;margin-top:8px">Compra, venta y detailing de vehículos en Ecuador.</p>
+    </div>
+    <div><h4>Servicios</h4><ul><li><a href="#ventas">Compra de vehículos</a></li><li><a href="#ventas">Venta de vehículos</a></li><li><a href="#ventas">Venta a comisión</a></li><li><a href="#lavado">Lavado express</a></li><li><a href="#lavado">Lavado completo</a></li><li><a href="#lavado">Detailing</a></li></ul></div>
+    <div><h4>Contacto</h4><ul id="contact"></ul></div>
+  </div>
+  <div class="copy">© <span id="yr"></span> Metropolis Car · Detailing &amp; Ventas</div>
+</footer>
+
+<a class="btn pri fab" href="#lavado">Reservar</a>
+
+<script>
+{
+/* Datos del negocio: completar aquí */
+const BIZ={whatsapp:'',telefono:'',direccion:'Yaguachi N15-51 e Iquique, Quito',horario:'',instagram:'@metropolis.car',facebook:'Metropolis Car',tiktok:'@metropiliscar8'};
+
+const PKGS=[
+  {id:'express',name:'Express',sub:'Para el día a día',lvl:1,items:['Prelavado con espuma activa','Lavado exterior a mano','Llantas y aros','Secado con microfibra']},
+  {id:'completo',name:'Completo',sub:'Por dentro, por fuera y por debajo',lvl:2,items:['Todo lo del Express','Lavado de chasis en elevador','Aspirado de interiores','Tablero, puertas y vidrios','Abrillantado de llantas']},
+  {id:'detail',name:'Detailing',sub:'Como recién salido del concesionario',lvl:3,items:['Todo lo del Completo','Descontaminación de pintura','Pulido y protección','Limpieza profunda de tapicería','Detalle de motor y acabados']}
+];
+const VEH=['Auto','SUV / Camioneta','Moto'];
+const EXT=['Limpieza de motor','Tapicería','Encerado','Faros','Olores / ozono'];
+const st={pkg:'completo',veh:'Auto',ext:new Set()};
+const $=s=>document.querySelector(s);
+
+$('#pkgs').innerHTML=PKGS.map(p=>`<button class="pkg reveal" type="button" data-id="${p.id}" aria-pressed="${p.id===st.pkg}">
+  <div class="lvl">${[1,2,3].map(i=>`<i class="${i<=p.lvl?'on':''}"></i>`).join('')}</div>
+  <h3>${p.name}</h3><div class="sub">${p.sub}</div>
+  <ul>${p.items.map(i=>`<li>${i}</li>`).join('')}</ul>
+  <div class="pick">${p.id===st.pkg?'Seleccionado':'Elegir este'}</div></button>`).join('');
+$('#veh').innerHTML=VEH.map(v=>`<button class="chip" type="button" data-v="${v}" aria-pressed="${v===st.veh}">${v}</button>`).join('');
+$('#ext').innerHTML=EXT.map(v=>`<button class="chip" type="button" data-e="${v}" aria-pressed="false">${v}</button>`).join('');
+
+const fmtDate=d=>{if(!d)return'Por definir';const[y,m,da]=d.split('-');return`${da}/${m}/${y}`};
+function summary(){
+  const p=PKGS.find(x=>x.id===st.pkg);
+  const ex=[...st.ext];
+  const n=$('#wname').value.trim();
+  return `Hola Metropolis Car, quiero reservar un lavado.\n\nServicio: ${p.name}\nVehículo: ${st.veh}\nExtras: ${ex.length?ex.join(', '):'Ninguno'}\nDía: ${fmtDate($('#dia').value)} · ${$('#hora').value}${n?`\nNombre: ${n}`:''}`;
+}
+const render=()=>{$('#sum').textContent=summary()};
+
+$('#pkgs').addEventListener('click',e=>{const b=e.target.closest('.pkg');if(!b)return;st.pkg=b.dataset.id;
+  document.querySelectorAll('.pkg').forEach(x=>{const on=x===b;x.setAttribute('aria-pressed',on);x.querySelector('.pick').textContent=on?'Seleccionado':'Elegir este'});render()});
+$('#veh').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;st.veh=b.dataset.v;
+  document.querySelectorAll('#veh .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+$('#ext').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const v=b.dataset.e;
+  st.ext.has(v)?st.ext.delete(v):st.ext.add(v);b.setAttribute('aria-pressed',st.ext.has(v));render()});
+['#dia','#hora','#wname'].forEach(s=>$(s).addEventListener('input',render));
+try{$('#dia').min=new Date().toISOString().slice(0,10)}catch(e){}
+
+const waUrl=t=>`https://wa.me/${BIZ.whatsapp.replace(/\D/g,'')}?text=${encodeURIComponent(t)}`;
+async function copy(t,el){try{await navigator.clipboard.writeText(t);el.textContent='Mensaje copiado. Pégalo en WhatsApp.'}catch(e){el.textContent='No se pudo copiar automáticamente; selecciona el texto y cópialo.'}}
+function send(t,note){if(BIZ.whatsapp){const a=document.createElement('a');a.href=waUrl(t);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}else copy(t,note)}
+$('#wsend').addEventListener('click',()=>send(summary(),$('#wnote')));
+$('#wcopy').addEventListener('click',()=>copy(summary(),$('#wnote')));
+
+function wireForm(id,build){
+  const f=$(id),out=f.querySelector('.out');
+  f.addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));const t=build(d);
+    out.textContent=t;out.classList.add('on');
+    let r=f.querySelector('.acts');if(!r){r=document.createElement('div');r.className='row acts';
+      r.innerHTML=`<button class="btn pri" type="button">${BIZ.whatsapp?'Enviar por WhatsApp':'Copiar mensaje'}</button><span class="note"></span>`;f.appendChild(r);
+      r.querySelector('button').addEventListener('click',()=>send(out.textContent,r.querySelector('.note')))}
+  });
+}
+const v=(x,d='—')=>(x||'').trim()||d;
+wireForm('#f-buy',d=>`Hola Metropolis Car, estoy buscando un vehículo.\n\nTipo: ${d.tipo}\nPresupuesto: ${v(d.presupuesto)}\nMarca/modelo: ${v(d.modelo,'Abierto a opciones')}\nAño desde: ${v(d.anio)}${d.extra.trim()?`\nDetalles: ${d.extra.trim()}`:''}${d.nombre.trim()?`\nNombre: ${d.nombre.trim()}`:''}`);
+wireForm('#f-sell',d=>`Hola Metropolis Car, quiero vender mi vehículo.\n\nModelo: ${v(d.modelo)}\nAño: ${v(d.anio)}\nKilometraje: ${v(d.km)}${d.nombre.trim()?`\nNombre: ${d.nombre.trim()}`:''}\n\nTe envío fotos a continuación.`);
+wireForm('#f-com',d=>`Hola Metropolis Car, quiero vender mi vehículo a comisión.\n\nModelo: ${v(d.modelo)}\nAño: ${v(d.anio)}\nKilometraje: ${v(d.km)}\nPrecio esperado: ${v(d.precio)}${d.nombre.trim()?`\nNombre: ${d.nombre.trim()}`:''}\n\n¿Me explican las condiciones y la comisión?`);
+
+/* tabs */
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function sel(t){tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;$('#'+x.getAttribute('aria-controls')).hidden=!on})}
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>sel(t));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];sel(n);n.focus()}})});
+sel(tabs[0]);
+
+/* galería */
+const gal=$('#gal');
+const step=d=>{const w=gal.querySelector('figure').getBoundingClientRect().width+16;gal.scrollBy({left:d*w,behavior:'smooth'})};
+$('#prev').addEventListener('click',()=>step(-1));$('#next').addEventListener('click',()=>step(1));
+gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+
+/* menú móvil */
+const menu=$('#menu'),links=$('#links');
+menu.addEventListener('click',()=>{const o=links.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
+links.addEventListener('click',e=>{if(e.target.closest('a')){links.classList.remove('open');menu.setAttribute('aria-expanded','false')}});
+
+/* contacto */
+const c=[];
+if(BIZ.whatsapp)c.push(`<li><a href="${waUrl('Hola Metropolis Car')}">WhatsApp ${BIZ.whatsapp}</a></li>`);
+if(BIZ.telefono)c.push(`<li>Tel. ${BIZ.telefono}</li>`);
+if(BIZ.direccion)c.push(`<li>${BIZ.direccion}</li>`);
+if(BIZ.horario)c.push(`<li>${BIZ.horario}</li>`);
+if(BIZ.instagram)c.push(`<li><a href="https://instagram.com/${BIZ.instagram.replace('@','')}" target="_blank" rel="noopener">Instagram ${BIZ.instagram}</a></li>`);
+if(BIZ.facebook)c.push(`<li>Facebook: ${BIZ.facebook}</li>`);
+if(BIZ.tiktok)c.push(`<li><a href="https://www.tiktok.com/${BIZ.tiktok}" target="_blank" rel="noopener">TikTok ${BIZ.tiktok}</a></li>`);
+$('#contact').innerHTML=c.length?c.join(''):'<li>Escríbenos desde los formularios de esta página.</li>';
+$('#yr').textContent=new Date().getFullYear();
+
+/* aparición al hacer scroll */
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+render();
+}
+</script>
+</body>
+</html>
