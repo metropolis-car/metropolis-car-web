@@ -398,7 +398,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 <script>
 {
 /* Datos del negocio: completar aquí */
-const BIZ={whatsapp:'',telefono:'',direccion:'Yaguachi N15-51 e Iquique, Quito',horario:'',instagram:'@metropolis.car',facebook:'Metropolis Car',tiktok:'@metropiliscar8'};
+const BIZ={whatsapp:'',telefono:'',direccion:'Ilaló E1-55 y Leonidas Plaza, Quito',mapa:'https://maps.app.goo.gl/WAkeG263v24M5dNt9',horario:'',instagram:'@metropolis.car',facebook:'Metropolis Car',tiktok:'@metropiliscar8'};
 
 const PKGS=[
   {id:'express',name:'Express',sub:'Para el día a día',lvl:1,items:['Prelavado con espuma activa','Lavado exterior a mano','Llantas y aros','Secado con microfibra']},
@@ -477,7 +477,7 @@ links.addEventListener('click',e=>{if(e.target.closest('a')){links.classList.rem
 const c=[];
 if(BIZ.whatsapp)c.push(`<li><a href="${waUrl('Hola Metropolis Car')}">WhatsApp ${BIZ.whatsapp}</a></li>`);
 if(BIZ.telefono)c.push(`<li>Tel. ${BIZ.telefono}</li>`);
-if(BIZ.direccion)c.push(`<li>${BIZ.direccion}</li>`);
+if(BIZ.direccion)c.push(BIZ.mapa?`<li><a href="${BIZ.mapa}" target="_blank" rel="noopener">📍 ${BIZ.direccion}</a></li>`:`<li>${BIZ.direccion}</li>`);
 if(BIZ.horario)c.push(`<li>${BIZ.horario}</li>`);
 if(BIZ.instagram)c.push(`<li><a href="https://instagram.com/${BIZ.instagram.replace('@','')}" target="_blank" rel="noopener">Instagram ${BIZ.instagram}</a></li>`);
 if(BIZ.facebook)c.push(`<li>Facebook: ${BIZ.facebook}</li>`);
