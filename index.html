@@ -398,7 +398,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 <script>
 {
 /* Datos del negocio: completar aquí */
-const BIZ={whatsapp:'',telefono:'',direccion:'Ilaló E1-55 y Leonidas Plaza, Quito',mapa:'https://maps.app.goo.gl/WAkeG263v24M5dNt9',horario:'',instagram:'@metropolis.car',facebook:'Metropolis Car',tiktok:'@metropiliscar8'};
+const BIZ={whatsapp:'',telefono:'',direccion:'Ilaló E1-55 y Leonidas Plaza, Quito',mapa:'https://maps.app.goo.gl/WAkeG263v24M5dNt9',horario:'',instagram:'@metropolis.car',facebook:'Metropolis Car',tiktok:'@metropiliscar8',razon:'Metropoliscar',ruc:'1793139531001'};
 
 const PKGS=[
   {id:'express',name:'Express',sub:'Para el día a día',lvl:1,items:['Prelavado con espuma activa','Lavado exterior a mano','Llantas y aros','Secado con microfibra']},
@@ -482,6 +482,7 @@ if(BIZ.horario)c.push(`<li>${BIZ.horario}</li>`);
 if(BIZ.instagram)c.push(`<li><a href="https://instagram.com/${BIZ.instagram.replace('@','')}" target="_blank" rel="noopener">Instagram ${BIZ.instagram}</a></li>`);
 if(BIZ.facebook)c.push(`<li>Facebook: ${BIZ.facebook}</li>`);
 if(BIZ.tiktok)c.push(`<li><a href="https://www.tiktok.com/${BIZ.tiktok}" target="_blank" rel="noopener">TikTok ${BIZ.tiktok}</a></li>`);
+if(BIZ.ruc)c.push(`<li>${BIZ.razon} · RUC ${BIZ.ruc}</li>`);
 $('#contact').innerHTML=c.length?c.join(''):'<li>Escríbenos desde los formularios de esta página.</li>';
 $('#yr').textContent=new Date().getFullYear();
 
