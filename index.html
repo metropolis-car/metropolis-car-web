@@ -443,7 +443,7 @@ try{$('#dia').min=new Date().toISOString().slice(0,10)}catch(e){}
 const waUrl=t=>`https://wa.me/${BIZ.whatsapp.replace(/\D/g,'')}?text=${encodeURIComponent(t)}`;
 async function copy(t,el){try{await navigator.clipboard.writeText(t);el.textContent='Mensaje copiado. Pégalo en WhatsApp.'}catch(e){el.textContent='No se pudo copiar automáticamente; selecciona el texto y cópialo.'}}
 const MAIL='info@metropolis-car.com';
-const W3F_KEY=''; /* clave de Web3Forms para info@metropolis-car.com */
+const W3F_KEY='33d72f3b-e6f2-41c7-b5e9-5bba39c11fe3'; /* clave de Web3Forms para info@metropolis-car.com */
 const mailto=(subj,t)=>`mailto:${MAIL}?subject=${encodeURIComponent('Web Metropolis Car: '+subj)}&body=${encodeURIComponent(t)}`;
 async function mail(t,note,btn){
   const subj=(t.split('\n')[0]||'Nuevo mensaje').replace('Hola Metropolis Car, ','');
