@@ -274,8 +274,9 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
           <label>Marca o modelo preferido<input name="modelo" placeholder="Ej. Chevrolet Onix, Mazda 2"></label>
           <label>Año desde<input name="anio" inputmode="numeric" placeholder="Ej. 2019"></label>
           <label class="full">Tu nombre<input name="nombre" autocomplete="name" placeholder="Nombre y apellido"></label>
+          <label class="full">Tu teléfono o WhatsApp<input name="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ej. 0991234567" required></label>
           <label class="full">Algo más que debamos saber<textarea name="extra" placeholder="Transmisión, color, uso, forma de pago…"></textarea></label>
-          <div class="row"><button class="btn pri" type="submit">Preparar mensaje</button><span class="note">Se arma un mensaje para enviarnos por WhatsApp.</span></div>
+          <div class="row"><button class="btn pri" type="submit">Preparar mensaje</button><span class="note">Revisa tu mensaje antes de enviarlo.</span></div>
           <div class="out" aria-live="polite"></div>
         </form>
       </div>
@@ -292,7 +293,8 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
           <label>Año<input name="anio" inputmode="numeric" placeholder="Ej. 2020"></label>
           <label>Kilometraje<input name="km" inputmode="numeric" placeholder="Ej. 45.000 km"></label>
           <label>Tu nombre<input name="nombre" autocomplete="name" placeholder="Nombre y apellido"></label>
-          <div class="row"><button class="btn pri" type="submit">Preparar mensaje</button><span class="note">Adjunta las fotos en el chat.</span></div>
+          <label class="full">Tu teléfono o WhatsApp<input name="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ej. 0991234567" required></label>
+          <div class="row"><button class="btn pri" type="submit">Preparar mensaje</button><span class="note">Te pediremos fotos cuando te contactemos.</span></div>
           <div class="out" aria-live="polite"></div>
         </form>
       </div>
@@ -317,6 +319,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
           <label>Kilometraje<input name="km" inputmode="numeric" placeholder="Ej. 80.000 km"></label>
           <label>Precio que esperas<input name="precio" inputmode="numeric" placeholder="Ej. 25.000 USD"></label>
           <label class="full">Tu nombre<input name="nombre" autocomplete="name" placeholder="Nombre y apellido"></label>
+          <label class="full">Tu teléfono o WhatsApp<input name="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ej. 0991234567" required></label>
           <div class="row"><button class="btn pri" type="submit">Preparar mensaje</button><span class="note">Te explicamos la comisión antes de firmar nada.</span></div>
           <div class="out" aria-live="polite"></div>
         </form>
@@ -339,13 +342,14 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
         <div class="group form" style="margin-top:18px">
           <label>Día preferido<input type="date" id="dia"></label>
           <label>Horario<select id="hora"><option>Mañana</option><option>Mediodía</option><option>Tarde</option></select></label>
-          <label class="full">Tu nombre<input id="wname" autocomplete="name" placeholder="Nombre y apellido"></label>
+          <label>Tu nombre<input id="wname" autocomplete="name" placeholder="Nombre y apellido"></label>
+          <label>Tu teléfono o WhatsApp<input id="wtel" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ej. 0991234567"></label>
         </div>
       </div>
       <div class="summary">
         <h3>Tu reserva</h3>
         <pre id="sum"></pre>
-        <div class="row"><button class="btn pri" id="wsend" type="button">Enviar por WhatsApp</button><button class="btn ghost" id="wcopy" type="button">Copiar</button></div>
+        <div class="row"><button class="btn pri" id="wsend" type="button">Enviar reserva</button><button class="btn ghost" id="wcopy" type="button">Copiar</button></div>
         <span class="note" id="wnote">Te confirmamos precio y horario por mensaje.</span>
       </div>
     </div>
@@ -423,7 +427,7 @@ function summary(){
   const p=PKGS.find(x=>x.id===st.pkg);
   const ex=[...st.ext];
   const n=$('#wname').value.trim();
-  return `Hola Metropolis Car, quiero reservar un lavado.\n\nServicio: ${p.name}\nVehículo: ${st.veh}\nExtras: ${ex.length?ex.join(', '):'Ninguno'}\nDía: ${fmtDate($('#dia').value)} · ${$('#hora').value}${n?`\nNombre: ${n}`:''}`;
+  return `Hola Metropolis Car, quiero reservar un lavado.\n\nServicio: ${p.name}\nVehículo: ${st.veh}\nExtras: ${ex.length?ex.join(', '):'Ninguno'}\nDía: ${fmtDate($('#dia').value)} · ${$('#hora').value}${n?`\nNombre: ${n}`:''}${$('#wtel').value.trim()?`\nTeléfono: ${$('#wtel').value.trim()}`:''}`;
 }
 const render=()=>{$('#sum').textContent=summary()};
 
@@ -433,13 +437,29 @@ $('#veh').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)r
   document.querySelectorAll('#veh .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
 $('#ext').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const v=b.dataset.e;
   st.ext.has(v)?st.ext.delete(v):st.ext.add(v);b.setAttribute('aria-pressed',st.ext.has(v));render()});
-['#dia','#hora','#wname'].forEach(s=>$(s).addEventListener('input',render));
+['#dia','#hora','#wname','#wtel'].forEach(s=>$(s).addEventListener('input',render));
 try{$('#dia').min=new Date().toISOString().slice(0,10)}catch(e){}
 
 const waUrl=t=>`https://wa.me/${BIZ.whatsapp.replace(/\D/g,'')}?text=${encodeURIComponent(t)}`;
 async function copy(t,el){try{await navigator.clipboard.writeText(t);el.textContent='Mensaje copiado. Pégalo en WhatsApp.'}catch(e){el.textContent='No se pudo copiar automáticamente; selecciona el texto y cópialo.'}}
-function send(t,note){if(BIZ.whatsapp){const a=document.createElement('a');a.href=waUrl(t);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}else copy(t,note)}
-$('#wsend').addEventListener('click',()=>send(summary(),$('#wnote')));
+const MAIL='info@metropolis-car.com';
+async function mail(t,note,btn){
+  const subj=(t.split('\n')[0]||'Nuevo mensaje').replace('Hola Metropolis Car, ','');
+  btn&&(btn.disabled=true);note.textContent='Enviando…';
+  try{
+    const r=await fetch(`https://formsubmit.co/ajax/${MAIL}`,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({_subject:`Web Metropolis Car: ${subj}`,_template:'box',_captcha:'false',Mensaje:t})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||j.success==='false'||j.success===false)throw 0;
+    note.textContent='¡Listo! Recibimos tu solicitud y te contactaremos pronto.';
+  }catch(e){
+    btn&&(btn.disabled=false);
+    note.innerHTML=`No se pudo enviar. Escríbenos a <a href="mailto:${MAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(t)}">${MAIL}</a>.`;
+  }
+}
+function send(t,note,btn){if(BIZ.whatsapp){const a=document.createElement('a');a.href=waUrl(t);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}else mail(t,note,btn)}
+if(BIZ.whatsapp)$('#wsend').textContent='Enviar por WhatsApp';
+$('#wsend').addEventListener('click',()=>{const tel=$('#wtel');if(!tel.value.trim()){$('#wnote').textContent='Déjanos tu teléfono para confirmar la reserva.';tel.focus();return}send(summary(),$('#wnote'),$('#wsend'))});
 $('#wcopy').addEventListener('click',()=>copy(summary(),$('#wnote')));
 
 function wireForm(id,build){
@@ -447,14 +467,15 @@ function wireForm(id,build){
   f.addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));const t=build(d);
     out.textContent=t;out.classList.add('on');
     let r=f.querySelector('.acts');if(!r){r=document.createElement('div');r.className='row acts';
-      r.innerHTML=`<button class="btn pri" type="button">${BIZ.whatsapp?'Enviar por WhatsApp':'Copiar mensaje'}</button><span class="note"></span>`;f.appendChild(r);
-      r.querySelector('button').addEventListener('click',()=>send(out.textContent,r.querySelector('.note')))}
+      r.innerHTML=`<button class="btn pri" type="button">${BIZ.whatsapp?'Enviar por WhatsApp':'Enviar solicitud'}</button><span class="note"></span>`;f.appendChild(r);
+      r.querySelector('button').addEventListener('click',()=>send(out.textContent,r.querySelector('.note'),r.querySelector('button')))}
+    else{r.querySelector('button').disabled=false;r.querySelector('.note').textContent=''}
   });
 }
 const v=(x,d='—')=>(x||'').trim()||d;
-wireForm('#f-buy',d=>`Hola Metropolis Car, estoy buscando un vehículo.\n\nTipo: ${d.tipo}\nPresupuesto: ${v(d.presupuesto)}\nMarca/modelo: ${v(d.modelo,'Abierto a opciones')}\nAño desde: ${v(d.anio)}${d.extra.trim()?`\nDetalles: ${d.extra.trim()}`:''}${d.nombre.trim()?`\nNombre: ${d.nombre.trim()}`:''}`);
-wireForm('#f-sell',d=>`Hola Metropolis Car, quiero vender mi vehículo.\n\nModelo: ${v(d.modelo)}\nAño: ${v(d.anio)}\nKilometraje: ${v(d.km)}${d.nombre.trim()?`\nNombre: ${d.nombre.trim()}`:''}\n\nTe envío fotos a continuación.`);
-wireForm('#f-com',d=>`Hola Metropolis Car, quiero vender mi vehículo a comisión.\n\nModelo: ${v(d.modelo)}\nAño: ${v(d.anio)}\nKilometraje: ${v(d.km)}\nPrecio esperado: ${v(d.precio)}${d.nombre.trim()?`\nNombre: ${d.nombre.trim()}`:''}\n\n¿Me explican las condiciones y la comisión?`);
+wireForm('#f-buy',d=>`Hola Metropolis Car, estoy buscando un vehículo.\n\nTipo: ${d.tipo}\nPresupuesto: ${v(d.presupuesto)}\nMarca/modelo: ${v(d.modelo,'Abierto a opciones')}\nAño desde: ${v(d.anio)}${d.extra.trim()?`\nDetalles: ${d.extra.trim()}`:''}${d.nombre.trim()?`\nNombre: ${d.nombre.trim()}`:''}${d.telefono&&d.telefono.trim()?`\nTeléfono: ${d.telefono.trim()}`:''}`);
+wireForm('#f-sell',d=>`Hola Metropolis Car, quiero vender mi vehículo.\n\nModelo: ${v(d.modelo)}\nAño: ${v(d.anio)}\nKilometraje: ${v(d.km)}${d.nombre.trim()?`\nNombre: ${d.nombre.trim()}`:''}${d.telefono&&d.telefono.trim()?`\nTeléfono: ${d.telefono.trim()}`:''}${BIZ.whatsapp?'\n\nTe envío fotos a continuación.':''}`);
+wireForm('#f-com',d=>`Hola Metropolis Car, quiero vender mi vehículo a comisión.\n\nModelo: ${v(d.modelo)}\nAño: ${v(d.anio)}\nKilometraje: ${v(d.km)}\nPrecio esperado: ${v(d.precio)}${d.nombre.trim()?`\nNombre: ${d.nombre.trim()}`:''}${d.telefono&&d.telefono.trim()?`\nTeléfono: ${d.telefono.trim()}`:''}\n\n¿Me explican las condiciones y la comisión?`);
 
 /* tabs */
 const tabs=[...document.querySelectorAll('[role=tab]')];
