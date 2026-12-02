@@ -443,19 +443,21 @@ try{$('#dia').min=new Date().toISOString().slice(0,10)}catch(e){}
 const waUrl=t=>`https://wa.me/${BIZ.whatsapp.replace(/\D/g,'')}?text=${encodeURIComponent(t)}`;
 async function copy(t,el){try{await navigator.clipboard.writeText(t);el.textContent='Mensaje copiado. Pégalo en WhatsApp.'}catch(e){el.textContent='No se pudo copiar automáticamente; selecciona el texto y cópialo.'}}
 const MAIL='info@metropolis-car.com';
+const W3F_KEY=''; /* clave de Web3Forms para info@metropolis-car.com */
+const mailto=(subj,t)=>`mailto:${MAIL}?subject=${encodeURIComponent('Web Metropolis Car: '+subj)}&body=${encodeURIComponent(t)}`;
 async function mail(t,note,btn){
   const subj=(t.split('\n')[0]||'Nuevo mensaje').replace('Hola Metropolis Car, ','');
+  const fail=()=>{btn&&(btn.disabled=false);note.innerHTML=`No se pudo enviar desde aquí. <a href="${mailto(subj,t)}">Envíalo por correo a ${MAIL}</a>.`};
+  if(!W3F_KEY){location.href=mailto(subj,t);note.innerHTML=`Se abrió tu correo con el mensaje listo. Si no se abrió, escríbenos a <a href="${mailto(subj,t)}">${MAIL}</a>.`;return}
   btn&&(btn.disabled=true);note.textContent='Enviando…';
+  const c=new AbortController();const tm=setTimeout(()=>c.abort(),15000);
   try{
-    const r=await fetch(`https://formsubmit.co/ajax/${MAIL}`,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify({_subject:`Web Metropolis Car: ${subj}`,_template:'box',_captcha:'false',Mensaje:t})});
+    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',signal:c.signal,headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({access_key:W3F_KEY,subject:`Web Metropolis Car: ${subj}`,from_name:'Página web Metropolis Car',message:t})});
     const j=await r.json().catch(()=>({}));
-    if(!r.ok||j.success==='false'||j.success===false)throw 0;
+    if(!r.ok||!j.success)throw 0;
     note.textContent='¡Listo! Recibimos tu solicitud y te contactaremos pronto.';
-  }catch(e){
-    btn&&(btn.disabled=false);
-    note.innerHTML=`No se pudo enviar. Escríbenos a <a href="mailto:${MAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(t)}">${MAIL}</a>.`;
-  }
+  }catch(e){fail()}finally{clearTimeout(tm)}
 }
 function send(t,note,btn){if(BIZ.whatsapp){const a=document.createElement('a');a.href=waUrl(t);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}else mail(t,note,btn)}
 if(BIZ.whatsapp)$('#wsend').textContent='Enviar por WhatsApp';
