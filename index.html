@@ -482,7 +482,7 @@ if(BIZ.horario)c.push(`<li>${BIZ.horario}</li>`);
 if(BIZ.instagram)c.push(`<li><a href="https://instagram.com/${BIZ.instagram.replace('@','')}" target="_blank" rel="noopener">Instagram ${BIZ.instagram}</a></li>`);
 if(BIZ.facebook)c.push(`<li>Facebook: ${BIZ.facebook}</li>`);
 if(BIZ.tiktok)c.push(`<li><a href="https://www.tiktok.com/${BIZ.tiktok}" target="_blank" rel="noopener">TikTok ${BIZ.tiktok}</a></li>`);
-if(BIZ.ruc)c.push(`<li>${BIZ.razon} · RUC ${BIZ.ruc}</li>`);
+if(BIZ.ruc)c.push(`<li>${BIZ.ruc}<br>${BIZ.razon}</li>`);
 $('#contact').innerHTML=c.length?c.join(''):'<li>Escríbenos desde los formularios de esta página.</li>';
 $('#yr').textContent=new Date().getFullYear();
 
